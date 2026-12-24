@@ -13,6 +13,7 @@ jobs:
         with:
           unity-version: 2022.3.62f2 (7670c08855a9)
           build-targets: Android
+          hub-version: '3.14.3'
       - uses: buildalon/activate-unity-license@v2
         with:
           license: Personal

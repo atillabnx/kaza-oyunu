@@ -1,0 +1,27 @@
+name: APK
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cat parca_* > p.zip && unzip -oq p.zip && rm p.zip parca_*
+      - uses: buildalon/unity-setup@v2
+        with:
+          unity-version: 2022.3.62f2
+          build-targets: Android
+      - uses: buildalon/activate-unity-license@v2
+        with:
+          license: Personal
+          username: ${{ secrets.UNITY_EMAIL }}
+          password: ${{ secrets.UNITY_PASSWORD }}
+      - uses: buildalon/unity-action@v3
+        with:
+          build-target: Android
+          log-name: build
+          args: -quit -batchmode -nographics -executeMethod ApkYap.Apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: '**/oyun.apk'
+          if-no-files-found: error

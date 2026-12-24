@@ -6,6 +6,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: cat parca_* > p.zip && unzip -oq p.zip && rm p.zip parca_*
+      - run: |
+          f=$(find . -name ProjectVersion.txt | head -n 1)
+          printf 'm_EditorVersion: 2022.3.62f2\nm_EditorVersionWithRevision: 2022.3.62f2 (7670c08855a9)\n' > "$f"
       - uses: buildalon/unity-setup@v2
         with:
           unity-version: 2022.3.62f2 (7670c08855a9)

@@ -8,7 +8,7 @@ jobs:
       - run: cat parca_* > p.zip && unzip -oq p.zip && rm p.zip parca_*
       - uses: buildalon/unity-setup@v2
         with:
-          unity-version: 2022.3.62f2
+          unity-version: 2022.3.62f2 (7670c08855a9)
           build-targets: Android
       - uses: buildalon/activate-unity-license@v2
         with:

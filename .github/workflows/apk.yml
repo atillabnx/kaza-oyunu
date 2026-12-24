@@ -7,8 +7,10 @@ jobs:
       - uses: actions/checkout@v4
       - run: cat parca_* > p.zip && unzip -oq p.zip && rm p.zip parca_*
       - run: |
-          f=$(find . -name ProjectVersion.txt | head -n 1)
-          printf 'm_EditorVersion: 2022.3.62f2\nm_EditorVersionWithRevision: 2022.3.62f2 (7670c08855a9)\n' > "$f"
+          printf 'm_EditorVersion: 2022.3.62f2\nm_EditorVersionWithRevision: 2022.3.62f2 (7670c08855a9)\n' > ProjectSettings/ProjectVersion.txt
+          printf '%%YAML 1.1\n%%TAG !u! tag:unity3d.com,2011:\n--- !u!129 &1\nPlayerSettings:\n  AndroidTargetSdkVersion: 0\n' > ProjectSettings/ProjectSettings.asset
+          sed -i 's/com.unity.cloudgltfast/com.unity.cloud.gltfast/' Packages/manifest.json
+          echo '<linker><assembly fullname="UnityEngine.PhysicsModule" preserve="all"/></linker>' > Assets/link.xml
       - uses: buildalon/unity-setup@v2
         with:
           unity-version: 2022.3.62f2 (7670c08855a9)
